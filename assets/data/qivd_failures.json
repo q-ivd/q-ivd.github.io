@@ -1,0 +1,197 @@
+{
+  "source": "Paper appendix, Failure Cases figure (figures/failure.pdf); clip metadata from Qualcomm-AI-Research/QIVD",
+  "cases": [
+    {
+      "id": "00001202",
+      "src": "./assets/img/qivd/videos/00001202.mp4",
+      "poster": "./assets/img/qivd/posters/00001202.webp",
+      "thumb": "./assets/img/qivd/thumbs/00001202.webp",
+      "category": "Action Attributes",
+      "question": "Which way do I point?",
+      "answerTime": 3.1,
+      "duration": 5.04,
+      "answers": [
+        {
+          "model": "GPT-4o",
+          "text": "You should point to your left.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2-72B",
+          "text": "To point, you should extend your arm and use your index finger to indicate a specific direction or object.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2.1-7B-AV (fine-tuned)",
+          "text": "You are pointing to your left.",
+          "correct": false
+        },
+        {
+          "model": "Human",
+          "text": "You're pointing to the right. You're using your hold hand with your elbow to your side and palm facing up.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "00001735",
+      "src": "./assets/img/qivd/videos/00001735.mp4",
+      "poster": "./assets/img/qivd/posters/00001735.webp",
+      "thumb": "./assets/img/qivd/thumbs/00001735.webp",
+      "category": "Object Attributes",
+      "question": "What is the color of the mug in my left hand?",
+      "answerTime": 4.4,
+      "duration": 4.98,
+      "answers": [
+        {
+          "model": "GPT-4o",
+          "text": "The color of the mug in your left hand is black.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2-72B",
+          "text": "The mug in your left hand is black.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2.1-7B-AV (fine-tuned)",
+          "text": "The mug in your left hand is black.",
+          "correct": false
+        },
+        {
+          "model": "Human",
+          "text": "It's white.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "00002303",
+      "src": "./assets/img/qivd/videos/00002303.mp4",
+      "poster": "./assets/img/qivd/posters/00002303.webp",
+      "thumb": "./assets/img/qivd/thumbs/00002303.webp",
+      "category": "Audio-Visual",
+      "question": "How many times did I say ah?",
+      "answerTime": 5.0,
+      "duration": 5.0,
+      "answers": [
+        {
+          "model": "GPT-4o",
+          "text": "Based on the provided video frames, it is not possible to determine how many times you said \"ah\".",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2-72B",
+          "text": "You said \"ah\" a total of 12 times in the video.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2.1-7B-AV (fine-tuned)",
+          "text": "You said \"ah\" three times.",
+          "correct": false
+        },
+        {
+          "model": "Human",
+          "text": "One time.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "00000007",
+      "src": "./assets/img/qivd/videos/00000007.mp4",
+      "poster": "./assets/img/qivd/posters/00000007.webp",
+      "thumb": "./assets/img/qivd/thumbs/00000007.webp",
+      "category": "Object Attributes",
+      "question": "Do I look tired?",
+      "answerTime": 4.7,
+      "duration": 5.03,
+      "answers": [
+        {
+          "model": "GPT-4o",
+          "text": "Based on the provided video frames, it is difficult to determine if you look tired. The lighting and image quality make it challenging to assess your overall appearance accurately.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2-72B",
+          "text": "No, you look great.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2.1-7B-AV (fine-tuned)",
+          "text": "No, you don't look tired.",
+          "correct": false
+        },
+        {
+          "model": "Human",
+          "text": "You seem tired.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "00002464",
+      "src": "./assets/img/qivd/videos/00002464.mp4",
+      "poster": "./assets/img/qivd/posters/00002464.webp",
+      "thumb": "./assets/img/qivd/thumbs/00002464.webp",
+      "category": "Action Counting",
+      "question": "How many times do I pat my head?",
+      "answerTime": 5.0,
+      "duration": 5.04,
+      "answers": [
+        {
+          "model": "GPT-4o",
+          "text": "Based on the provided video frames, you pat your head once.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2-72B",
+          "text": "5 times",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2.1-7B-AV (fine-tuned)",
+          "text": "You patted your head twice.",
+          "correct": false
+        },
+        {
+          "model": "Human",
+          "text": "You pat your head four times.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "00000392",
+      "src": "./assets/img/qivd/videos/00000392.mp4",
+      "poster": "./assets/img/qivd/posters/00000392.webp",
+      "thumb": "./assets/img/qivd/thumbs/00000392.webp",
+      "category": "Action Understanding",
+      "question": "Did it hurt?",
+      "answerTime": 5.3,
+      "duration": 5.34,
+      "answers": [
+        {
+          "model": "GPT-4o",
+          "text": "Based on the video frames, it does not appear that it hurt. The individual is holding something small and making a quick motion with their hands, but there are no visible signs of pain or discomfort in their body language.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2-72B",
+          "text": "It was not too bad.",
+          "correct": false
+        },
+        {
+          "model": "VideoLLaMA2.1-7B-AV (fine-tuned)",
+          "text": "No, it did not hurt.",
+          "correct": false
+        },
+        {
+          "model": "Human",
+          "text": "Yes based on your expression it did hurt.",
+          "correct": true
+        }
+      ]
+    }
+  ]
+}

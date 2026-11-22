@@ -50,6 +50,10 @@
   <link rel="stylesheet" href="./assets/css/bulma-slider.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./assets/css/nerfies_general.css">
+  <link rel="stylesheet" href="./assets/css/qivd-interactive.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script defer src="./assets/js/qivd-media.js"></script>
+  <script defer src="./assets/js/qivd-charts.js" data-results="./assets/data/qivd_results.json"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./assets/js/fontawesome.all.min.js"></script>
   <script src="./assets/js/bulma-carousel.min.js"></script>
@@ -145,37 +149,7 @@
       text-decoration: underline;
     }
 
-    .radar-viewport {
-      width: 500px;
-      height: 500px;
-      max-width: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    @media (max-width: 768px) {
-      .results-pair {
-        flex-direction: column;
-      }
-
-      .results-pair > div {
-        flex: none !important;
-        width: 100%;
-        max-width: 500px !important;
-        margin: 0 auto;
-      }
-    }
-
     @media (max-width: 560px) {
-      .radar-viewport {
-        width: calc(100vw - 4rem);
-        height: calc(100vw - 4rem);
-      }
-
-      .radar-viewport iframe {
-        transform: scale(calc((100vw - 4rem) / 900)) !important;
-      }
-
       .paper-preview-section {
         padding: 1.25rem !important;
       }
@@ -382,31 +356,6 @@ body {
 }
 
 
-/* Carousel styling */
-.results-carousel {
-  overflow: hidden;
-}
-
-.results-carousel .item {
-  margin: 0 auto;
-  max-width: 800px;
-  background-color: #f9f9f9;
-  border-radius: 8px;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 350px; /* Fixed height for all carousel items */
-}
-
-.results-carousel video {
-  display: block;
-  height: 300px; /* Fixed height for all videos */
-  width: auto;
-  max-width: 100%;
-  object-fit: contain; /* Maintain aspect ratio without cropping */
-}
-
 /* Carousel section background - Full width grey backgrounds */
 .hero.is-light {
   background-color: #f5f5f5 !important;
@@ -461,62 +410,39 @@ body {
     <!-- Hero Video + TL;DR. -->
     <div class="columns is-centered has-text-centered hero-video-block">
       <div class="column is-full" style="padding-bottom: 0 !important; margin-bottom: 0 !important;">
-        <figure class="image is-16by9" style="width: 100%; margin-bottom: 0 !important;">
-          <iframe class="has-ratio" width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/AvEGzvxxk2E?si=PtyeqvdX9DxxDJEf" style="display: block;" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </figure>
         <div class="notification hero-tldr-bar" style="margin-top: 0 !important;">
           <p>
             <strong>TL;DR:</strong> We present <span class="dnerf">QIVD</span>, a video-audio-language model for situated reasoning and a benchmark for situated AI where models must interpret real-time visual and audio inputs to answer face-to-face questions.
           </p>
         </div>
+        <figure class="image is-16by9" style="width: 100%; margin-bottom: 0 !important;">
+          <iframe class="has-ratio" width="100%" height="100%" loading="lazy" src="https://www.youtube-nocookie.com/embed/AvEGzvxxk2E?si=PtyeqvdX9DxxDJEf" style="display: block;" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </figure>
       </div>
     </div>
     <!--/ Hero Video + TL;DR. -->
-  </div>
-</section>
-  
 
-<!-- Abstract Section -->
-<section class="hero is-light is-small" style="margin-top: 2rem;">
-  <div class="hero-body has-text-centered" style="padding-bottom: 0.5rem;">
-    <h2 class="title is-1">
-      <span style="vertical-align: middle">Abstract</span>
-    </h2>
+    <!-- QIVD example viewer. -->
+    <div class="qv-viewer" id="qivd-viewer" data-src="./assets/data/qivd_gallery.json" aria-label="QIVD examples">
+      <ol class="qv-steps" aria-label="The QIVD setting">
+        <li class="qv-step">
+          <span class="qv-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></span>
+          <span><strong>Live camera + microphone</strong>A person films a real, everyday scene.</span>
+        </li>
+        <li class="qv-step">
+          <span class="qv-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 13c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm7.76-9.64-1.68 1.69c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"/></svg></span>
+          <span><strong>Face-to-face question</strong>They ask about it out loud, e.g. “Am I using this right?”</span>
+        </li>
+        <li class="qv-step qv-step-answer">
+          <span class="qv-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></span>
+          <span><strong>Answer at the right moment</strong>The model must watch, listen, and reply once it has seen enough.</span>
+        </li>
+      </ol>
+      <div class="qv-body"><div class="qv-skeleton"></div></div>
+      <p class="qv-caption">Our benchmark contains diverse real-world videos with audio where users ask face-to-face questions about visual scenes, requiring models to understand spatial relationships, temporal dynamics, and fine-grained visual details.</p>
+    </div>
+    <!--/ QIVD example viewer. -->
   </div>
-</section>
-
-<section class="section" style="padding-top: 1rem;">
-  <div class="container is-max-desktop">
-    <div class="content">
-<div class="qivd-page">
-  <!-- Abstract. -->
-  <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-          <img src="./assets/img/qivd/teaser_noname.png" alt="Teaser" style="width: 100%; border-radius: 10px; margin-bottom: 2rem;">
-          <div class="content has-text-justified">
-            AI models have made significant strides in recent years in their ability to describe
-            and answer questions about real-world images. They have also made progress in
-            the ability to converse with users in real-time using audio input. This raises the
-            question: have we reached the point where AI models, connected to a camera and
-            microphone, can converse with users in real-time about scenes and events that are
-            unfolding live in front of the camera? This has been a long-standing goal in AI
-            and is a prerequisite for real-world AI assistants and humanoid robots to interact
-            with humans in everyday situations. In this work, we introduce a new dataset and
-            benchmark, the Interactive Video Dataset (QIVD), which allows us to assess the
-            extent to which existing models can support these abilities, and to what degree
-            these capabilities can be instilled through fine-tuning. The dataset is based on a
-            simple question-answering setup, where users ask questions that the system has to
-            answer, in real-time, based on the camera and audio input. We show that existing
-            models fall far behind human performance on this task, and we identify the main
-            sources for the performance gap. However, we also show that for many of the
-            required perceptual skills, fine-tuning on this form of data can significantly reduce
-            this gap.
-          </div>
-      </div>
-  </div>
-  <!--/ Abstract. -->
-</div>
-</div>
 </section>
 
 <!-- Stream-Qwen-Omni Model Section -->
@@ -531,7 +457,18 @@ body {
 <section class="section" style="padding-top: 1rem;">
   <div class="container is-max-desktop">
     <div class="content has-text-centered">
-      <img src="./assets/img/qivd/stream-qwen.png" alt="Stream-Qwen-Omni Model" style="width: 100%; border-radius: 10px; margin-bottom: 1rem;">
+      <video class="qv-lazy-video qv-explain-video" data-lazy-src="./assets/img/qivd/explain_liveqa.mp4" data-lazy-src-small="./assets/img/qivd/clips/explain_liveqa_960.mp4" data-lazy-src-portrait="./assets/img/qivd/clips/explain_liveqa_mobile.mp4" data-poster="./assets/img/qivd/posters/explain_liveqa.webp" data-poster-portrait="./assets/img/qivd/posters/explain_liveqa_mobile.webp" autoplay muted loop playsinline controls preload="none" aria-label="Streaming example: the clip asking “did it hurt?” is fed to the model in 1-second video and audio chunks until there is enough context to answer"></video>
+      <div class="qv-diagrams">
+        <a class="qv-diagram" href="./assets/img/qivd/diagrams/stream_qwen_offline.png" target="_blank" rel="noopener" title="Open full size">
+          <img src="./assets/img/qivd/diagrams/stream_qwen_offline.png" width="1400" height="662" loading="lazy" decoding="async" alt="Offline Qwen-Omni: the model receives the whole multimedia clip and answers only after it ends, past the best response time.">
+        </a>
+        <a class="qv-diagram" href="./assets/img/qivd/diagrams/stream_qwen_streaming.png" target="_blank" rel="noopener" title="Open full size">
+          <img src="./assets/img/qivd/diagrams/stream_qwen_streaming.png" width="1400" height="840" loading="lazy" decoding="async" alt="Streaming Qwen-Omni: the clip is fed in 1-second chunks; the model emits a waiting token for each chunk and answers at the best response time.">
+        </a>
+      </div>
+      <p class="has-text-centered is-italic" style="margin-top: 0; margin-bottom: 1.5rem; font-size: 0.95rem; color: #7a7a7a;">
+        Example from QIVD showing the situated question-answering setup with streaming video input.
+      </p>
       <div class="content has-text-justified">
         We finetune the Qwen2.5-Omni 7B model to a streaming format by changing the way multi-modal data is provided to the model. We split the audio-visual data into 1-second chunks and feed the model one chunk at a time. The model is fine-tuned, where we train the vision adapter, audio adapter, and embedding layer jointly to generate a special token when it is listening and watching, and to produce an answer when it reaches the optimal time.
       </div>
@@ -553,166 +490,30 @@ body {
     <div class="content">
 <div class="qivd-page">
   <!-- QIVD Benchmark. -->
-
-    <div id="qivd-results-carousel" class="carousel results-carousel">
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000003.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000007.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000017.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000028.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000154.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000367.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000392.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000465.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000624.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000641.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00000801.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001000.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001171.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001202.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001221.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001286.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001433.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001534.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001622.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001735.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001788.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00001887.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00002099.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00002149.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00002303.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00002389.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00002411.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="item">
-            <video poster="" autoplay controls muted loop playsinline>
-              <source src="./assets/img/qivd/videos/00002464.mp4" type="video/mp4">
-            </video>
-            </div>
-          </div>
-      <p class="has-text-centered is-italic" style="margin-top: 1rem; margin-bottom: 2rem; font-size: 0.95rem; color: #7a7a7a;">
-      Our benchmark contains diverse real-world videos with audio where users ask face-to-face questions about visual scenes, requiring models to understand spatial relationships, temporal dynamics, and fine-grained visual details.
-    </p>
-
     <div class="content has-text-justified">
-  <span class="dnerf">QIVD</span> contains <strong>2,900 videos</strong> with crowdsourced face-to-face questions. Each video includes audio, transcribed question, ground-truth answer, and optimal answer timestamp. The benchmark features 13 semantic categories including action counting, object referencing, audio-visual integration, and more.<br><br>
-
-  <video src="./assets/img/qivd/explain_liveqa.mp4" controls autoplay muted loop playsinline></video>
-
-  <p class="has-text-centered is-italic" style="margin-top: 1rem; margin-bottom: 2rem; font-size: 0.95rem; color: #7a7a7a;">
-    Example from QIVD showing the situated question-answering setup with streaming video input.
-  </p>
+  <div class="qv-cats">
+    <div class="qv-cats-label">13 semantic categories</div>
+    <ul class="qv-cat-list" aria-label="QIVD question categories with the number of clips in each">
+      <li class="qv-cat" title="155 of 2,900 clips (5.3%)">Action Attributes<span class="qv-cat-n">155<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="224 of 2,900 clips (7.7%)">Action Counting<span class="qv-cat-n">224<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="440 of 2,900 clips (15.2%)">Action Detection<span class="qv-cat-n">440<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="110 of 2,900 clips (3.8%)">Action Understanding<span class="qv-cat-n">110<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="562 of 2,900 clips (19.4%)">Object Attributes<span class="qv-cat-n">562<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="286 of 2,900 clips (9.9%)">Object Counting<span class="qv-cat-n">286<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="211 of 2,900 clips (7.3%)">Object Detection<span class="qv-cat-n">211<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="706 of 2,900 clips (24.3%)">Object Referencing<span class="qv-cat-n">706<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="79 of 2,900 clips (2.7%)">Object Understanding<span class="qv-cat-n">79<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="38 of 2,900 clips (1.3%)">Scene Understanding<span class="qv-cat-n">38<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="23 of 2,900 clips (0.8%)">Audio-Visual<span class="qv-cat-n">23<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="23 of 2,900 clips (0.8%)">OCR<span class="qv-cat-n">23<span class="is-sr-only"> clips</span></span></li>
+      <li class="qv-cat" title="43 of 2,900 clips (1.5%)">Subjective<span class="qv-cat-n">43<span class="is-sr-only"> clips</span></span></li>
+    </ul>
+  </div>
 
   <h3 class="title is-5" style="margin-top: 2rem; margin-bottom: 1rem;">Dataset Statistics</h3>
   
-  <div style="background-color: #f9f9f9; border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem;">
+  <div class="qv-stats-box" style="background-color: #f9f9f9; border-radius: 12px; padding: 2rem; margin: 2rem 0;">
+    <div class="qv-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem;">
       <div style="text-align: center;">
         <div style="font-size: 2.5rem; font-weight: bold; color: #3273dc;">2,900</div>
         <div style="color: #7a7a7a; margin-top: 0.5rem;">Videos</div>
@@ -744,14 +545,14 @@ body {
   
   The videos exhibit substantial variation in environments, participants, objects, actions, lighting conditions, and camera angles:
 
-  <video src="./assets/img/qivd/teaser.mp4" controls muted loop playsinline></video>
+  <video class="qv-lazy-video" data-lazy-src="./assets/img/qivd/teaser.mp4" data-lazy-src-small="./assets/img/qivd/clips/teaser_720p.mp4" data-poster="./assets/img/qivd/posters/teaser.webp" autoplay muted loop playsinline controls preload="none" aria-label="Mosaic of QIVD clips showing the diversity of people, scenes and actions"></video>
     
   <h3 class="title is-5" style="margin-top: 3rem; margin-bottom: 1rem;">QIVD vs. Other Benchmarks</h3>
   
   <p>QIVD is the only benchmark featuring face-to-face interaction with manual annotation, audio, and interactive question-answering:</p>
   
   <div style="overflow-x: auto; margin: 2rem 0;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+    <table class="qv-compare-table" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
       <thead>
         <tr style="background-color: #e8f4f8;">
           <th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">Benchmark</th>
@@ -908,13 +709,6 @@ body {
       </tbody>
     </table>
   </div>
-
-  <div style="max-width: 600px; margin: 2rem auto;">
-    <img src="./assets/img/qivd/tsne_filtered_clusters.png" alt="t-SNE Comparison" style="width: 100%;">
-    <p class="has-text-centered is-italic" style="margin-top: 1rem; font-size: 0.9rem; color: #7a7a7a;">
-      t-SNE visualization: QIVD forms a distinct cluster, demonstrating substantially novel visual-semantic content compared to AVSD and Social-IQ
-    </p>
-  </div>
   </div>
   <!--/ QIVD Benchmark. -->
 </div>
@@ -944,8 +738,8 @@ body {
     <li><strong>Audio-visual misalignment</strong> – Difficulty integrating audio cues with visual context</li>
   </ul>
 
-  <div style="max-width: 900px; margin: 2rem auto;">
-    <img src="./assets/img/qivd/failure.png" alt="Failure Cases" style="width: 100%;">
+  <div style="margin: 2rem auto;">
+    <div class="qf-viewer" id="qivd-failures" data-src="./assets/data/qivd_failures.json" aria-label="Failure cases: model answers compared with the human answer"></div>
     <p class="has-text-centered is-italic" style="margin-top: 1rem; font-size: 0.95rem; color: #7a7a7a;">
       Examples of simple questions that models fail to answer correctly. These everyday scenarios remain challenging despite model sophistication.
     </p>
@@ -986,38 +780,46 @@ body {
 
   <h3 class="title is-5" style="margin-top: 2rem; margin-bottom: 1.5rem;">Performance Across Categories</h3>
   
-  <div class="results-pair" style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin: 2rem 0;">
-    <div style="flex: 1; max-width: 500px;">
-      <div class="radar-viewport">
-        <iframe src="./assets/radar_all_with_human_correctness.html" title="QIVD category performance radar chart" scrolling="no" style="width: 900px; height: 900px; border: none; position: absolute; top: 0; left: 0; transform: scale(0.556); transform-origin: 0 0;"></iframe>
-      </div>
-      <p class="has-text-centered is-italic" style="margin-top: 0.5rem; font-size: 0.9rem; color: #7a7a7a;">
-        Models struggle with action counting, audio-visual integration, and object referencing
-      </p>
+  <div class="qv-chart-card">
+    <div class="qv-chart-head">
+      <span class="qv-chart-title">Correctness by question category (%)</span>
+      <span class="qv-chart-actions">
+        <button type="button" class="qv-chart-btn" data-qv-action="all">Show all models</button>
+        <button type="button" class="qv-chart-btn" data-qv-action="reset">Reset</button>
+      </span>
+      <span class="qv-chart-hint"><span class="qv-on-hover">Hover for exact values · click a legend entry to show or hide a model</span><span class="qv-on-touch">Tap the chart for exact values · tap a legend entry to show or hide a model</span></span>
     </div>
-    <div style="flex: 1; max-width: 500px;">
-      <img src="./assets/img/qivd/appendix_static_vs_temporal.png" alt="Static vs Temporal" style="width: 100%;">
-      <p class="has-text-centered is-italic" style="margin-top: 0.5rem; font-size: 0.9rem; color: #7a7a7a;">
-        All models show >19% performance drop on temporal tasks vs. static tasks
-      </p>
+    <div class="qv-chart-box is-radar" data-qv-chart="radar"><canvas role="img" aria-label="Radar chart of correctness per question category for humans and eight models"></canvas></div>
+    <p class="qv-chart-caption">Models struggle with action counting, audio-visual integration, and object referencing</p>
+  </div>
+
+  <div class="qv-chart-card">
+    <div class="qv-chart-head">
+      <span class="qv-chart-title">Static vs. temporal categories: correctness (%)</span>
+      <span class="qv-chart-hint"><span class="qv-on-hover">Hover for exact values and the gap</span><span class="qv-on-touch">Tap a bar for exact values and the gap</span></span>
     </div>
+    <div class="qv-chart-box is-short" data-qv-chart="staticTemporal"><canvas role="img" aria-label="Bar chart comparing correctness on static and temporal categories for humans and five models"></canvas></div>
+    <p class="qv-chart-caption">All models show >19% performance drop on temporal tasks vs. static tasks</p>
   </div>
 
   <h3 class="title is-5" style="margin-top: 3rem; margin-bottom: 1.5rem;">Impact of Audio and When-to-Answer</h3>
-  
-  <div class="results-pair" style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin: 2rem 0;">
-    <div style="flex: 1; max-width: 500px;">
-      <img src="./assets/img/qivd/bar_withaudio_correctness.png" alt="Audio Impact" style="width: 100%;">
-      <p class="has-text-centered is-italic" style="margin-top: 0.5rem; font-size: 0.9rem; color: #7a7a7a;">
-        Our fine-tuned VideoLLaMA2.1-7B-AV shows dramatic gains when using audio+video
-      </p>
+
+  <div class="qv-chart-card">
+    <div class="qv-chart-head">
+      <span class="qv-chart-title">VideoLLaMA2.1-7B: video only vs. audio + video, pretrained vs. fine-tuned (%)</span>
+      <span class="qv-chart-hint"><span class="qv-on-hover">Hover for exact values · click a legend entry to toggle it</span><span class="qv-on-touch">Tap a bar for exact values · tap a legend entry to toggle it</span></span>
     </div>
-    <div style="flex: 1; max-width: 500px;">
-      <img src="./assets/img/qivd/bar_qwen_correctness.png" alt="When-to-Answer Impact" style="width: 100%;">
-      <p class="has-text-centered is-italic" style="margin-top: 0.5rem; font-size: 0.9rem; color: #7a7a7a;">
-        Our Stream-Qwen-Omni: Accurate when-to-answer timing substantially improves performance
-      </p>
+    <div class="qv-chart-box is-bars" data-qv-chart="audio"><canvas role="img" aria-label="Grouped bar chart of VideoLLaMA2.1-7B correctness per category with and without audio, before and after fine-tuning"></canvas></div>
+    <p class="qv-chart-caption">Our fine-tuned VideoLLaMA2.1-7B-AV shows dramatic gains when using audio+video</p>
+  </div>
+
+  <div class="qv-chart-card">
+    <div class="qv-chart-head">
+      <span class="qv-chart-title">Qwen2.5-Omni (7B) accuracy by when-to-answer source (%)</span>
+      <span class="qv-chart-hint"><span class="qv-on-hover">Hover for exact values · click a legend entry to toggle it</span><span class="qv-on-touch">Tap a bar for exact values · tap a legend entry to toggle it</span></span>
     </div>
+    <div class="qv-chart-box is-bars" data-qv-chart="whenToAnswer"><canvas role="img" aria-label="Grouped bar chart of Qwen2.5-Omni accuracy per category when the answer moment comes from ASR, ground truth, or Stream-Qwen-Omni"></canvas></div>
+    <p class="qv-chart-caption">Our Stream-Qwen-Omni: Accurate when-to-answer timing substantially improves performance</p>
   </div>
 </div>
 </div>
@@ -1604,7 +1406,7 @@ body {
         <div class="paper-preview-section" style="background-color: #fafafa; border-radius: 12px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
           <div class="columns is-vcentered">
             <div class="column is-5" style="padding-right: 2.5rem;">
-              <img src="./assets/img/qivd/paper_preview.png" alt="Paper thumbnail" class="image" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%;">
+              <img src="./assets/img/qivd/paper_preview.png" alt="Paper thumbnail" class="image" width="1275" height="1651" loading="lazy" decoding="async" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%;">
             </div>
             <div class="column is-7" style="padding-left: 3rem;">
               <h3 class="title is-5 mb-2">Can Vision-Language Models Answer Face to Face Questions in the Real-World?</h3>

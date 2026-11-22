@@ -1,0 +1,433 @@
+{
+  "categories": [
+    "Action Attributes",
+    "Action Counting",
+    "Action Detection",
+    "Action Understanding",
+    "Audio-Visual",
+    "Object Attributes",
+    "Object Counting",
+    "Object Detection",
+    "Object Referencing",
+    "Object Understanding",
+    "OCR",
+    "Scene Understanding",
+    "Subjective"
+  ],
+  "radar": {
+    "source": "Paper appendix table \"Detailed breakdown of Correctness (%) by category\" (Human, GPT-4o, Gemini-2.5-Flash, Qwen3-VL-8B, Qwen2.5-VL-7B, VideoLLaMA3-7B); VideoLLaMA2.x series from the paper radar figure data (assets/radar_all_with_human_correctness.html)",
+    "overall": {
+      "Human": 87.33,
+      "GPT-4o": 58.76,
+      "Gemini-2.5-Flash": 58.07,
+      "Qwen3-VL-8B": 60.07,
+      "Qwen2.5-VL-7B": 50.62,
+      "VideoLLaMA3-7B": 56.38,
+      "VideoLLaMA2-72B": 50.83
+    },
+    "series": [
+      {
+        "label": "Human",
+        "data": [
+          83.33,
+          85.71,
+          88.64,
+          85.71,
+          100.0,
+          78.33,
+          96.67,
+          95.24,
+          89.87,
+          100.0,
+          100.0,
+          75.0,
+          60.0
+        ],
+        "hidden": false
+      },
+      {
+        "label": "GPT-4o",
+        "data": [
+          50.97,
+          7.59,
+          60.0,
+          59.09,
+          4.35,
+          71.71,
+          71.68,
+          68.72,
+          56.37,
+          64.56,
+          69.57,
+          78.95,
+          69.77
+        ],
+        "hidden": false
+      },
+      {
+        "label": "Gemini-2.5-Flash",
+        "data": [
+          54.84,
+          20.09,
+          49.77,
+          50.0,
+          21.74,
+          70.05,
+          67.13,
+          70.62,
+          61.53,
+          59.49,
+          78.26,
+          73.68,
+          30.23
+        ],
+        "hidden": false
+      },
+      {
+        "label": "Qwen3-VL-8B",
+        "data": [
+          50.97,
+          20.09,
+          52.95,
+          62.73,
+          21.74,
+          77.05,
+          63.29,
+          62.09,
+          61.76,
+          68.35,
+          73.91,
+          73.68,
+          72.09
+        ],
+        "hidden": false
+      },
+      {
+        "label": "Qwen2.5-VL-7B",
+        "data": [
+          46.45,
+          11.16,
+          42.73,
+          48.18,
+          0.0,
+          64.77,
+          55.24,
+          50.71,
+          55.1,
+          56.96,
+          60.87,
+          73.68,
+          58.14
+        ],
+        "hidden": true
+      },
+      {
+        "label": "VideoLLaMA3-7B",
+        "data": [
+          47.1,
+          33.48,
+          48.18,
+          47.27,
+          34.78,
+          71.35,
+          50.7,
+          66.35,
+          60.2,
+          54.43,
+          47.83,
+          73.68,
+          51.16
+        ],
+        "hidden": true
+      },
+      {
+        "label": "VideoLLaMA2.1-7B-AV (fine-tuned)",
+        "data": [
+          50.97,
+          29.91,
+          56.82,
+          54.55,
+          60.87,
+          70.46,
+          50.35,
+          74.41,
+          61.28,
+          55.7,
+          47.83,
+          81.58,
+          88.37
+        ],
+        "hidden": false
+      },
+      {
+        "label": "VideoLLaMA2.1-7B-AV",
+        "data": [
+          45.81,
+          12.95,
+          37.5,
+          44.55,
+          39.13,
+          64.06,
+          45.45,
+          53.55,
+          54.39,
+          44.3,
+          43.48,
+          76.32,
+          53.49
+        ],
+        "hidden": true
+      },
+      {
+        "label": "VideoLLaMA2-72B",
+        "data": [
+          46.45,
+          22.77,
+          39.55,
+          48.18,
+          47.83,
+          65.66,
+          47.55,
+          56.4,
+          55.1,
+          48.1,
+          43.48,
+          76.32,
+          53.49
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "staticTemporal": {
+    "source": "Paper appendix table \"Correctness (%) comparison between Static and Temporal categories\"",
+    "labels": [
+      "Human",
+      "GPT-4o",
+      "Gemini-2.5-Flash",
+      "Qwen3-VL-8B",
+      "Qwen2.5-VL-7B",
+      "VideoLLaMA3-7B"
+    ],
+    "static": [
+      88.44,
+      65.24,
+      66.1,
+      67.06,
+      57.69,
+      62.4
+    ],
+    "temporal": [
+      86.46,
+      46.06,
+      44.14,
+      46.36,
+      36.97,
+      45.25
+    ]
+  },
+  "audio": {
+    "source": "Paper Figure \"Evaluations of the public and finetuned VideoLLaMA2.1-7B-AV\" (figures/bar_withaudio_correctness.pdf), bar heights read from the vector PDF",
+    "labels": [
+      "Action Attributes",
+      "Action Counting",
+      "Action Detection",
+      "Action Understanding",
+      "Audio-Visual",
+      "Object Attributes",
+      "Object Counting",
+      "Object Detection",
+      "Object Referencing",
+      "Object Understanding",
+      "OCR",
+      "Scene Understanding",
+      "Subjective",
+      "Overall"
+    ],
+    "series": [
+      {
+        "label": "Pretrained · video only",
+        "name": "VideoLLaMA2.1-7B-V",
+        "data": [
+          55.48,
+          12.5,
+          49.32,
+          49.09,
+          43.48,
+          66.9,
+          39.16,
+          60.66,
+          57.51,
+          59.49,
+          47.83,
+          78.95,
+          34.88,
+          52.41
+        ]
+      },
+      {
+        "label": "Pretrained · audio + video",
+        "name": "VideoLLaMA2.1-7B-AV",
+        "data": [
+          45.81,
+          12.95,
+          37.5,
+          44.55,
+          39.13,
+          64.06,
+          45.45,
+          53.55,
+          54.39,
+          44.3,
+          43.48,
+          76.32,
+          53.49,
+          48.52
+        ]
+      },
+      {
+        "label": "Fine-tuned · video only",
+        "name": "VideoLLaMA2.1-7B-FT (evaluated on video)",
+        "data": [
+          54.84,
+          12.5,
+          48.64,
+          47.27,
+          47.83,
+          66.01,
+          43.01,
+          62.08,
+          59.15,
+          49.37,
+          52.17,
+          71.05,
+          30.23,
+          52.54
+        ]
+      },
+      {
+        "label": "Fine-tuned · audio + video",
+        "name": "VideoLLaMA2.1-7B-FT (evaluated on audio-video)",
+        "data": [
+          50.97,
+          29.91,
+          56.82,
+          54.55,
+          60.87,
+          70.46,
+          50.35,
+          74.41,
+          61.28,
+          55.7,
+          47.83,
+          81.58,
+          88.37,
+          59.43
+        ]
+      }
+    ],
+    "digits": 2
+  },
+  "whenToAnswer": {
+    "source": "Paper Figure \"Evaluations of Qwen2.5-Omni (7B) with when-to-answer moment provided from different sources\" (figures/bar_qwen_correctness.pdf)",
+    "labels": [
+      "Action Attributes",
+      "Action Counting",
+      "Action Detection",
+      "Action Understanding",
+      "Audio-Visual",
+      "Object Attributes",
+      "Object Counting",
+      "Object Detection",
+      "Object Referencing",
+      "Object Understanding",
+      "OCR",
+      "Scene Understanding",
+      "Subjective",
+      "Overall"
+    ],
+    "series": [
+      {
+        "label": "ASR timestamps",
+        "name": "Qwen2.5-Omni answering at Whisper-Streaming (ASR) timestamps",
+        "data": [
+          39.4,
+          13.4,
+          33.2,
+          37.3,
+          17.4,
+          55.3,
+          50.7,
+          49.8,
+          49.6,
+          38.0,
+          43.5,
+          55.3,
+          48.8,
+          44.0
+        ]
+      },
+      {
+        "label": "GT timestamps",
+        "name": "Qwen2.5-Omni answering at ground-truth timestamps",
+        "data": [
+          41.3,
+          13.4,
+          36.4,
+          41.8,
+          17.4,
+          57.7,
+          50.7,
+          54.0,
+          51.3,
+          40.5,
+          43.5,
+          55.3,
+          44.2,
+          45.9
+        ]
+      },
+      {
+        "label": "Stream-Qwen-Omni",
+        "name": "Stream-Qwen-Omni (its own answers)",
+        "data": [
+          54.2,
+          39.3,
+          33.2,
+          20.9,
+          43.5,
+          32.7,
+          32.5,
+          27.0,
+          28.2,
+          20.3,
+          4.3,
+          44.7,
+          72.1,
+          32.7
+        ]
+      },
+      {
+        "label": "Stream-Qwen-Omni timestamps",
+        "name": "Qwen2.5-Omni answering at Stream-Qwen-Omni timestamps",
+        "data": [
+          38.7,
+          12.9,
+          38.2,
+          38.2,
+          30.4,
+          58.5,
+          53.8,
+          54.5,
+          50.7,
+          41.8,
+          39.1,
+          57.9,
+          51.2,
+          46.5
+        ]
+      }
+    ],
+    "digits": 1
+  }
+}
